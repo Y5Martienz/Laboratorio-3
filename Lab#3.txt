@@ -1,0 +1,44 @@
+Practica 1
+
+nano /etc/default/grub
+grub2-mkconfig -o /boot/grub2/grub.cfg
+reboot now
+
+(Dentro del apartado de GRUB)
+e
+control e
+rd.break
+ctrl + x
+mount -o remount,rw /sysroot
+chroot /sysroot
+passwd
+touch /.autorelabel
+
+Practica 2
+
+sudo nano backup.sh
+(Dentro de backup.sh)
+#!/bin/bash
+
+FECHA=$(date +"%d-%m-%Y:%H%M")
+tar -cvzf /home/$(whoami)/backup_$FECHA.tar.gz /home/$(whoami)
+
+sudo chmod +x backup.sh
+./backup.sh
+ls -l
+sudo nano config.sh
+(Dentro de backup.sh)
+#!/bin/bash
+
+read -p "Ingrese el nombre para el archivo" nombre
+ifconfig > /home/$(whoami)/Escritorio/"nombre".txt
+echo "El archivo se a guaradado correctamente en el destino con el nombre $nombre.txt"
+
+sudo chmod +x config.sh
+./config
+cd Escritorio
+ls
+cat practica2
+
+
+
