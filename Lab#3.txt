@@ -40,5 +40,64 @@ cd Escritorio
 ls
 cat practica2
 
+Practica 3
 
+#Para conectarnos con el servicio ssh descargamos la herramienta en nuestro Linux:
+
+sudo dnf install openssh-server
+
+#Activamos el servicio
+
+sudo systemctl start sshd
+sudo systemctl enable sshd
+
+#Verificar el estatus del servicio:
+
+sudo systemctl status sshd
+
+#Ya que tenemos el servicio activo y las máquinas hacen ping, nos dirigimos a la terminal desde la que manejaremos la otra máquina de forma remota (Windows). Colocamos el usuario a manejar y la ip de la máquina:
+
+ssh marcos20250855@192.168.10.14
+
+#Aceptaremos conectarnos al host y colocaremos la contraseña de dicho usuario Linux
+
+#Para cerrar la conexión:
+
+exit
+
+#Para generar un par de llaves ssh (desde Windows):
+
+ssh-keygen
+
+#Luego de que las llaves están generadas, copiamos la pública. Lo podemos hacer abriendo el archivo en un notepad y copiando el contenido:
+
+notepad C:/users/usuario/dirección_de_la_llave
+
+#Luego, vamos a nuestra máquina de linux a pegar la llave pública de Windows, y así ingresar sin contraseña de forma remota. para eso creamos:
+
+mkdir .ssh
+cd .ssh
+sudo nano authorized_keys
+
+#Allí pegamos la llave pública copiado anteriormente.
+
+#Guardamos, salimos, y le asignamos permisos a la carpeta:
+
+chmod 700 ~/.ssh
+
+#Luego nos aseguramos que sshd permita el acceso sin contraseña
+
+sudo nano /etc/ssh/sshd_config
+
+#Ahora buscamos la siguientes líneas y nos aseguramos de que esten descomentadas
+
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication yes
+
+#Ahora volvemos a la Windows para el proceso de conexión.
+
+ssh marcos20250855@192.168.10.14
+
+#Si la llave fue compartida correctamente, la conexión iniciará sin contraseña requerida.
 
